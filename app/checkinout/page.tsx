@@ -121,9 +121,14 @@ export default function CheckInOut() {
     setEmployees((prev) =>
       prev.map((emp) =>
         emp.id === employeeId
-          ? { ...emp, status: 'checked-in', checkInTime: timeString, totalHours: 0 }
-          : emp
-      )
+          ? {
+              ...emp,
+              status: 'checked-in',
+              checkInTime: timeString,
+              totalHours: 0,
+            }
+          : emp,
+      ),
     );
 
     const employee = employees.find((e) => e.id === employeeId);
@@ -145,8 +150,10 @@ export default function CheckInOut() {
 
     setEmployees((prev) =>
       prev.map((emp) =>
-        emp.id === employeeId ? { ...emp, status: 'checked-out', checkOutTime: timeString } : emp
-      )
+        emp.id === employeeId
+          ? { ...emp, status: 'checked-out', checkOutTime: timeString }
+          : emp,
+      ),
     );
 
     const employee = employees.find((e) => e.id === employeeId);
@@ -169,7 +176,9 @@ export default function CheckInOut() {
 
     if (employee?.status === 'checked-in') {
       setEmployees((prev) =>
-        prev.map((emp) => (emp.id === employeeId ? { ...emp, status: 'break' } : emp))
+        prev.map((emp) =>
+          emp.id === employeeId ? { ...emp, status: 'break' } : emp,
+        ),
       );
       setTimeLogs((prev) => [
         {
@@ -183,7 +192,9 @@ export default function CheckInOut() {
       ]);
     } else if (employee?.status === 'break') {
       setEmployees((prev) =>
-        prev.map((emp) => (emp.id === employeeId ? { ...emp, status: 'checked-in' } : emp))
+        prev.map((emp) =>
+          emp.id === employeeId ? { ...emp, status: 'checked-in' } : emp,
+        ),
       );
       setTimeLogs((prev) => [
         {
@@ -239,9 +250,13 @@ export default function CheckInOut() {
     }
   };
 
-  const checkedInCount = employees.filter((e) => e.status === 'checked-in').length;
+  const checkedInCount = employees.filter(
+    (e) => e.status === 'checked-in',
+  ).length;
   const onBreakCount = employees.filter((e) => e.status === 'break').length;
-  const checkedOutCount = employees.filter((e) => e.status === 'checked-out').length;
+  const checkedOutCount = employees.filter(
+    (e) => e.status === 'checked-out',
+  ).length;
 
   return (
     <div className="flex h-screen bg-background">
@@ -280,7 +295,9 @@ export default function CheckInOut() {
                 </div>
                 <div>
                   <div className="text-2xl font-semibold">{checkedInCount}</div>
-                  <div className="text-xs text-muted-foreground">Đang làm việc</div>
+                  <div className="text-xs text-muted-foreground">
+                    Đang làm việc
+                  </div>
                 </div>
               </div>
             </div>
@@ -301,7 +318,9 @@ export default function CheckInOut() {
                   <LogOut className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="text-2xl font-semibold">{checkedOutCount}</div>
+                  <div className="text-2xl font-semibold">
+                    {checkedOutCount}
+                  </div>
                   <div className="text-xs text-muted-foreground">Đã tan ca</div>
                 </div>
               </div>
@@ -333,24 +352,34 @@ export default function CheckInOut() {
                 </div>
                 <div className="divide-y divide-border">
                   {employees.map((emp) => (
-                    <div key={emp.id} className="flex items-center justify-between p-4">
+                    <div
+                      key={emp.id}
+                      className="flex items-center justify-between p-4"
+                    >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-100 text-primary-700 font-semibold">
+                        <div className="bg-primary-100 text-primary-700 flex h-10 w-10 items-center justify-center rounded-full font-semibold">
                           {emp.name.charAt(0)}
                         </div>
                         <div>
                           <div className="font-medium">{emp.name}</div>
-                          <div className="text-xs text-muted-foreground">{emp.position}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {emp.position}
+                          </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
                         <div className="text-right text-sm">
                           {emp.checkInTime && (
-                            <div className="text-muted-foreground">Vào: {emp.checkInTime}</div>
+                            <div className="text-muted-foreground">
+                              Vào: {emp.checkInTime}
+                            </div>
                           )}
-                          {emp.totalHours !== undefined && emp.totalHours > 0 && (
-                            <div className="font-medium">{emp.totalHours}h</div>
-                          )}
+                          {emp.totalHours !== undefined &&
+                            emp.totalHours > 0 && (
+                              <div className="font-medium">
+                                {emp.totalHours}h
+                              </div>
+                            )}
                         </div>
                         <span
                           className={`rounded-full px-3 py-1 text-xs font-medium ${getStatusColor(emp.status)}`}
@@ -370,7 +399,9 @@ export default function CheckInOut() {
                             <>
                               <Button
                                 size="sm"
-                                variant={emp.status === 'break' ? 'default' : 'outline'}
+                                variant={
+                                  emp.status === 'break' ? 'default' : 'outline'
+                                }
                                 onClick={() => handleBreak(emp.id)}
                               >
                                 <Clock className="h-4 w-4" />
@@ -402,7 +433,7 @@ export default function CheckInOut() {
                   {timeLogs.map((log) => (
                     <div key={log.id} className="p-4">
                       <div className="flex items-start gap-3">
-                        <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
+                        <div className="bg-primary-100 text-primary-700 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
                           {log.action === 'check-in' ? (
                             <LogIn className="h-4 w-4" />
                           ) : log.action === 'check-out' ? (
@@ -412,7 +443,9 @@ export default function CheckInOut() {
                           )}
                         </div>
                         <div className="flex-1">
-                          <div className="text-sm font-medium">{log.employeeName}</div>
+                          <div className="text-sm font-medium">
+                            {log.employeeName}
+                          </div>
                           <div className="text-xs text-muted-foreground">
                             {getActionLabel(log.action)}
                           </div>
